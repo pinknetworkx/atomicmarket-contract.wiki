@@ -9,7 +9,7 @@ struct TOKEN {
 
 ***
 
-# FORMAT
+# SYMBOLPAIR
 
 ```c++
 struct SYMBOLPAIR {
