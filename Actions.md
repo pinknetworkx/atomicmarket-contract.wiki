@@ -1,26 +1,26 @@
 * **Admin actions**
-  * [init](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#init)
-  * [setminbidinc](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setminbidinc)
-  * [setversion](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setversion)
-  * [addconftoken](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addconftoken)
-  * [adddelphi](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#adddelphi)
-  * [setmarketfee](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setmarketfee)
+  * [init](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#init)
+  * [setminbidinc](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#setminbidinc)
+  * [setversion](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#setversion)
+  * [addconftoken](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#addconftoken)
+  * [adddelphi](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#adddelphi)
+  * [setmarketfee](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#setmarketfee)
 * **Misc actions**
-  * [regmarket](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#regmarket)
-  * [withdraw](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#withdraw)
+  * [regmarket](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#regmarket)
+  * [withdraw](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#withdraw)
 * **Sale actions**
-  * [announcesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announcesale)
-  * [cancelsale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#cancelsale)
-  * [purchasesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#purchasesale)
+  * [announcesale](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#announcesale)
+  * [cancelsale](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#cancelsale)
+  * [purchasesale](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#purchasesale)
 * **Auction actions**
-  * [announceauct](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announceauct)
-  * [cancelauct](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#cancelauct)
-  * [auctionbid](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctionbid)
-  * [auctclaimbuy](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctclaimbuy)
-  * [auctclaimsel](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctclaimsel)
+  * [announceauct](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#announceauct)
+  * [cancelauct](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#cancelauct)
+  * [auctionbid](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#auctionbid)
+  * [auctclaimbuy](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#auctclaimbuy)
+  * [auctclaimsel](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#auctclaimsel)
 * **RAM actions**
-  * [paysaleram](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#paysaleram)
-  * [payauctram](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#payauctram)
+  * [paysaleram](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#paysaleram)
+  * [payauctram](https://github.com/pinknetworkx/atomicmarket-contracts/wiki/Actions#payauctram)
 
 
 ***
