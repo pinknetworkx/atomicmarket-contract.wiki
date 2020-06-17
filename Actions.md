@@ -8,6 +8,10 @@
 * **Misc actions**
   * [regmarket](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#regmarket)
   * [withdraw](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#withdraw)
+* **Sale actions**
+  * [announcesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announcesale)
+  * [cancelsale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#cancelsale)
+  * [purchasesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#purchasesale)
 
 
 ***
@@ -158,3 +162,70 @@ Withdraws a token from _owner_'s balance
 ### Required Authorization:
 
 **\<owner\>**
+
+***
+
+# announcesale
+
+### Parameters:
+
+| Type             | Name              | Description                                                                                                   |
+|------------------|-------------------|---------------------------------------------------------------------------------------------------------------|
+| name             | **seller**            | Seller                                                                                                        |
+| vector<uint64_t> | **asset_ids**         | IDs of the assets to sell. They must all belong to the same collection.                                     |
+| asset            | **listing_price**     | Listing price of the sale                                                                                     |
+| symbol           | **settlement_symbol** | Symbol that the sale will be paid in. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details.                                             |
+| name             | **maker_marketplace** | Name of the marketplace facilitating the listing. Can be left empty, then a default marketplace will be used. |
+
+### Description:
+
+Announces a sale. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details.
+
+### Required Authorization:
+
+**\<seller\>**
+
+***
+
+# cancelsale
+
+### Parameters:
+
+| Type             | Name              | Description              |
+|------------------|-------------------|--------------------------|
+| uint64_t         | **sale_id**           | ID of the sale to cancel |
+
+### Description:
+
+Cancels a sale. If an offer for this sale has already been created by the seller which still exists, it is declined.
+
+### Required Authorization:
+
+Seller of the sale
+
+***
+
+# purchasesale
+
+### Parameters:
+
+| Type     | Name                   | Description                                                                                                       |
+|----------|------------------------|-------------------------------------------------------------------------------------------------------------------|
+| name     | **buyer**                  | Buyer                                                                                                             |
+| uint64_t | **sale_id**                | ID of the sale to purchase                                                                                        |
+| uint64_t | **intended_delphi_median** | 0 when the sale is a direct sale, delphi median to use when the sale is a delphi sale. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details |
+| name     | **taker_marketplace**      | Name of the marketplace facilitating the purchase. Can be left empty, then a default marketplace will be used.    |
+
+### Description:
+
+Purchases a sale. The price is deducted from the buyer's _balance_ table entry.
+
+If the sale is a direct sale (symbol of _listing\_price_ is the same as _settlement\_symbol_), the _intended\_delphi\_median_ must be 0.
+
+Otherwise, _intended\_delphi\_median_ is the delphi median to use for the sale. This value must be present in the delphioracle's _datapoints_ table for the delphi pair used, otherwise the purchase action will throw.
+
+This system (instead of e.g. always using the newest median in the delphioracle contract) is used in order to know for certain the price that will be paid for the asset at the time of signing the action.
+
+### Required Authorization:
+
+**\<buyer\>**
