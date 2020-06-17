@@ -5,7 +5,9 @@
   * [addconftoken](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#addconftoken)
   * [adddelphi](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#adddelphi)
   * [setmarketfee](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#setmarketfee)
-
+* **Misc actions**
+  * [regmarket](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#regmarket)
+  * [withdraw](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#withdraw)
 
 
 ***
@@ -118,3 +120,41 @@ Sets the _maker\_market\_fee_ and _taker\_market\_fee_ values in the config.
 ### Required Authorization:
 
 **atomicmarket** account.
+
+***
+
+# regmarket
+
+### Parameters:
+
+| Type | Name             | Description                                                           |
+|------|------------------|-----------------------------------------------------------------------|
+| name | **creator**          | Creator of the marketplace. This account will get any fees generated. |
+| name | **marketplace_name** | Name of the marketplace                                               |
+
+### Description:
+
+Creates a new marketplace. See [Creating a marketplace](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Creating-a-marketplace) for more details.
+
+### Required Authorization:
+
+**\<creator\>**
+
+***
+
+# withdraw
+
+### Parameters:
+
+| Type  | Name              | Description                      |
+|-------|-------------------|----------------------------------|
+| name  | **owner**             | Account to withdraw balance from |
+| asset | **token_to_withdraw** | The token and amount to withdraw |
+
+### Description:
+
+Withdraws a token from _owner_'s balance
+
+### Required Authorization:
+
+**\<owner\>**
