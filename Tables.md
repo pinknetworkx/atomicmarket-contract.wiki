@@ -14,7 +14,7 @@
 | name             | **seller**            | Seller of the sale                                                                |
 | vector<uint64_t> | **asset_ids**         | IDs of the assets being sold                                                      |
 | int64_t          | **offer_id**          | -1 if no offer has been created yet, otherwise ID of the offer for this sale      |
-| asset            | **listing price**     | Listing price for this sale                                                       |
+| asset            | **listing_price**     | Listing price for this sale                                                       |
 | symbol           | **settlement_symbol** | Symbol that the sale will be paid in. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details.                 |
 | name             | **maker_marketplace** | Name of the marketplace facilitating the listing                                  |
 | name             | **collection_name**   | Name of the collection that all assets sold belong to                             |
