@@ -12,6 +12,15 @@
   * [announcesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announcesale)
   * [cancelsale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#cancelsale)
   * [purchasesale](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#purchasesale)
+* **Auction actions**
+  * [announceauct](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#announceauct)
+  * [cancelauct](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#cancelauct)
+  * [auctionbid](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctionbid)
+  * [auctclaimbuy](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctclaimbuy)
+  * [auctclaimsel](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#auctclaimsel)
+* **RAM actions**
+  * [paysaleram](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#paysaleram)
+  * [payauctram](https://github.com/pinknetworkx/atomicassets-contracts/wiki/Actions#payauctram)
 
 
 ***
@@ -179,7 +188,7 @@ Withdraws a token from _owner_'s balance
 
 ### Description:
 
-Announces a sale. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details.
+Announces a sale. The seller needs to own all of the assets specified in the _asset\_ids_ vector, they must all belong to the same collection and must all be transferable. See [Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales) for more details.
 
 ### Required Authorization:
 
@@ -199,9 +208,11 @@ Announces a sale. See [Sales](https://github.com/pinknetworkx/atomicmarket-contr
 
 Cancels a sale. If an offer for this sale has already been created by the seller which still exists, it is declined.
 
+A sale is considered invalid if either an offer for it has been created in the past but has been cancelled by the seller, or if the seller does not own at least one of the assets listed in this sale. If a sale is invalid, no authorization is required to cancel it.
+
 ### Required Authorization:
 
-Seller of the sale
+Seller of the sale if the sale is valid, otherwise none
 
 ***
 
@@ -229,3 +240,146 @@ This system (instead of e.g. always using the newest median in the delphioracle 
 ### Required Authorization:
 
 **\<buyer\>**
+
+***
+
+# announceauct
+
+### Parameters:
+
+| Type             | Name              | Description                                                                                                   |
+|------------------|-------------------|---------------------------------------------------------------------------------------------------------------|
+| name             | **seller**            | Seller / Creator of the auction                                                                               |
+| vector<uint64_t> | **asset_ids**         | IDs of the assets to auction                                                                                  |
+| asset            | **starting_bid**      | Starting bid                                                                                                  |
+| uint32_t         | **duration**          | Duration until the auction ends in seconds                                                                    |
+| name             | **maker_marketplace** | Name of the marketplace facilitating the listing. Can be left empty, then a default marketplace will be used. |
+
+### Description:
+
+Announces an auction. The seller needs to own all of the assets specified in the _asset\_ids_ vector, they must all belong to the same collection and must all be transferable.
+
+### Required Authorization:
+
+**\<seller\>**
+
+***
+
+# cancelauct
+
+### Parameters:
+
+| Type             | Name              | Description                 |
+|------------------|-------------------|-----------------------------|
+| uint64_t         | **auction_id**    | ID of the auction to cancel |
+
+### Description:
+
+Cancels an auction. An auction can only be cancelled if nobody has bid on it yet. If the seller has already transferred the assets for this auction to the AtomicMarket account, they are sent back.
+
+An auction is considered invalid if the assets have not yet been transferred to the AtomicMarket account and the seller does not own at least one of the assets listed in this auction. If an auction is invalid, no authorization is required to cancel it.
+
+### Required Authorization:
+
+Seller / Creator of the auction if the auction is valid, otherwise none
+
+***
+
+# auctionbid
+
+### Parameters:
+
+| Type     | Name              | Description                                                                                               |
+|----------|-------------------|-----------------------------------------------------------------------------------------------------------|
+| name     | **bidder**            | Bidder                                                                                                    |
+| uint64_t | **auction_id**        | ID of the auction to bid on                                                                               |
+| asset    | **bid**               | Bid to place                                                                                             |
+| name     | **taker_marketplace** | Name of the marketplace facilitating the bid. Can be left empty, then a default marketplace will be used. |
+
+### Description:
+
+Places a bid on an auction.
+
+If the auction has no previous bidders, the _bid_ must be at least as big as the starting bid (stored in the _current\_bid_ field).
+
+If the auction has a previous bidder, the _bid_ must be bigger than the previous bid by at least _minimum\_bid\_increase_ (stored in the [config](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#config) singleton).
+
+If the auction would end in less than _auction\_reset\_duration_ seconds (stored in the [config](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#config) singleton), the auction's end time is set to _auction\_reset\_duration_ seconds in the future.
+
+### Required Authorization:
+
+**\<bidder\>**
+
+***
+
+# auctclaimbuy
+
+### Parameters:
+
+| Type     | Name       | Description                              |
+|----------|------------|------------------------------------------|
+| uint64_t | **auction_id** | ID of the auction to claim the assets of |
+
+### Description:
+
+Claims the assets won in an auction as the highest bidder.
+
+### Required Authorization:
+
+The buyer / highest bidder of the auction
+
+***
+
+# auctclaimsel
+
+### Parameters:
+
+| Type     | Name       | Description                              |
+|----------|------------|------------------------------------------|
+| uint64_t | **auction_id** | ID of the auction to claim the tokens of |
+
+### Description:
+
+Claims the tokens won in an auction as the seller.
+
+### Required Authorization:
+
+The seller / creator of the auction
+
+***
+
+# paysaleram
+
+### Parameters:
+
+| Type     | Name    | Description                       |
+|----------|---------|-----------------------------------|
+| name     | **payer**   | Account that will pay for the RAM |
+| uint64_t | **sale_id** | ID of the sale to pay the RAM for |
+
+### Description:
+
+Pays for the RAM costs of a sale. This is useful e.g. for dapps that want to pay the RAM of sales of assets of their collection by running an off-chain script that automatically calls this action.
+
+### Required Authorization:
+
+**\<payer\>**
+
+***
+
+# payauctram
+
+### Parameters:
+
+| Type     | Name       | Description                          |
+|----------|------------|--------------------------------------|
+| name     | **payer**      | Account that will pay for the RAM    |
+| uint64_t | **auction_id** | ID of the auction to pay the RAM for |
+
+### Description:
+
+Pays for the RAM costs of an auction. This is useful e.g. for dapps that want to pay the RAM of auctions of assets of their collection by running an off-chain script that automatically calls this action.
+
+### Required Authorization:
+
+**\<payer\>**
