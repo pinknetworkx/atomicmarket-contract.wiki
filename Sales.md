@@ -2,9 +2,9 @@
 
 There are two kinds of sales.
 
-Direct sales list NFTs for a certain on-chain token, which are subsequently also paid with that token.
+**Direct sales** list NFTs for a certain on-chain token, which are subsequently also paid with that token.
 
-Delphi sales use the [delphioracle](https://github.com/eostitan/delphioracle) to allow for sales that use a listing price that has a different symbol than the token the sale is actually paid in. An example would be listing a sale for 10.00 USD, but when someone decides to purchase it, it is paid in WAX tokens, which are worth 10.00 USD **at the time of purchase**.
+**Delphi sales** use the [delphioracle](https://github.com/eostitan/delphioracle) to allow for sales that use a listing price that has a different symbol than the token the sale is actually paid in. An example would be listing a sale for 10.00 USD, but when someone decides to purchase it, it is paid in WAX tokens, which are worth 10.00 USD **at the time of purchase**.
 
 > :warning: If you're planning on developing an interface for the AtomicMarket, please take also take a look at the [Inactive / Invalid Sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales#inactive--invalid-sales) and the [A note about smart contract sellers](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Sales#a-note-about-smart-contract-sellers) sections.
 
