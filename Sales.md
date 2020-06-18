@@ -2,7 +2,7 @@
 
 There are two kinds of sales.
 
-**Direct sales** list NFTs for a certain on-chain token, which are subsequently also paid with that token.
+**Direct sales** list assets for a certain on-chain token, which are subsequently also paid with that token.
 
 **Delphi sales** use the [delphioracle](https://github.com/eostitan/delphioracle) to allow for sales that use a listing price that has a different symbol than the token the sale is actually paid in. An example would be listing a sale for 10.00 USD, but when someone decides to purchase it, it is paid in WAX tokens, which are worth 10.00 USD **at the time of purchase**.
 
@@ -17,7 +17,7 @@ There are two kinds of sales.
 First, you need to announce the sale using the [announcesale](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#announcesale) action. Any supported token (found in the [config](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#config)) can be used for the _listing\_price_. For _settlement\_symbol_, you need to use the symbol of the listing price. \
 An example would be `listing_price: "10.00000000 WAX" , settlement_symbol: "8,WAX"`
 
-You can sell any number of NFTs in a single sale. However, all NFTs need to belong to the same collection, and need to be transferable. Also, the seller needs to own all the assets.
+You can sell any number of assets in a single sale. However, all assets need to belong to the same collection, and need to be transferable. Also, the seller needs to own all the assets.
 
 Then, an AtomicAssets offer needs to be created using the [createoffer](https://github.com/pinknetworkx/atomicassets-contract/wiki/Actions#createoffer) action in the AtomicAssets contract. \
 This offer needs to be from the **seller** to the **AtomicMarket account** and need to **offer the assets** of the announced sale and **ask for nothing in return**. The **memo** needs to be `sale`.
@@ -103,6 +103,6 @@ Invalid offers can be cancelled using the [cancelsale](https://github.com/pinkne
 
 When a sale listing is purchased, the AtomicAssets offer created by the seller is accepted. This triggers an inline notification to the sender of the offer = the seller. The seller could deploy a smart contract on their account that makes the transaction throw.
 
-An attacker could for example list NFTs for way below market price, and then make every purchase attempt throw through a smart contract deployed on their account. This is not harmful in and of itself, however it can cause a bad experience for the tricked buyer who probably won't understand why their purchase does not work.
+An attacker could for example list assets for way below market price, and then make every purchase attempt throw through a smart contract deployed on their account. This is not harmful in and of itself, however it can cause a bad experience for the tricked buyer who probably won't understand why their purchase does not work.
 
 When developing public marketplaces, we therefore advise not to display sales of accounts that have a smart contract deployed, or only display them from trusted smart contract accounts.
