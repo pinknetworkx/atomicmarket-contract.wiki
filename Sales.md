@@ -66,3 +66,34 @@ sale_price = asset(settlement_price_amount, sale_itr->settlement_symbol);
 ```
 
 Just like with direct sales, the offer that the seller previously created is then accepted and the assets are transferred to the buyer. The settlement price is deducted from the buyer's balance and added the seller / marketplaces / collection get their cut of the sale.
+
+
+***
+
+## Inactive / Invalid Sales
+
+Not all sales in the [sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#sales) table can actually be accepted. Inactive and invalid sales should therefore not be displayed by marketplaces, as they would result in an error when attempting to purchase them.
+
+### Inactive Sales
+
+When the _offer\_id_ in the [sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#sales) table row is `-1`, no offer for this sale has been created by the seller. Therefore, the AtomicMarket contract can't get ownership of the assets, and the sale is considered **inactive**.
+
+### Inactive Sales
+
+There are two things that can make a sale invalid:
+
+* If the _offer\_id_ stored in the [sales](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#sales) entry of this sale does not exist anymore in the AtomicAssets offers table, that means it was cancelled by the seller. The AtomicMarket therefore can't get ownership of the assets, and the sale is considered **invalid**.
+* If the seller does not own all of the assets of the sale, because they transferred it away after announcing the sale, the created offer can not be accepted and the AtomicMarket therefore can't get ownership of the assets, and the sale is considered **invalid**.
+
+Invalid offers can be cancelled using the [cancelsale](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#cancelsale) action without the authorization of the seller. This is meant to be used as a convenience functionality, so that dapps can run scripts off-chain that automatically cancel invalid offers to free the RAM.
+
+
+***
+
+## A note about smart contract sellers
+
+When a sale listing is purchased, the AtomicAssets offer created by the seller is accepted. This triggers an inline notification to the sender of the offer = the seller. The seller could deploy a smart contract on their account that makes the transaction throw.
+
+An attacker could for example list NFTs for way below market price, and then make every purchase attempt throw through a smart contract deployed on their account. This is not harmful in and of itself, however it can cause a bad experience for the tricked buyer who probably won't understand why their purchase does not work.
+
+When developing public marketplaces, we therefore advise not to display sales of accounts that have a smart contract deployed, or only display them from trusted smart contract accounts.
