@@ -17,7 +17,7 @@ There are two kinds of sales.
 First, you need to announce the sale using the [announcesale](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#announcesale) action. Any supported token (found in the [config](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Tables#config)) can be used for the _listing\_price_. For _settlement\_symbol_, you need to use the symbol of the listing price. \
 An example would be `listing_price: "10.00000000 WAX" , settlement_symbol: "8,WAX"`
 
-You can sell any amount of NFTs in a single sale. However, all NFTs need to belong to the same collection, and need to be transferable. Also, the seller needs to own all the assets.
+You can sell any number of NFTs in a single sale. However, all NFTs need to belong to the same collection, and need to be transferable. Also, the seller needs to own all the assets.
 
 Then, an AtomicAssets offer needs to be created using the [createoffer](https://github.com/pinknetworkx/atomicassets-contract/wiki/Actions#createoffer) action in the AtomicAssets contract. \
 This offer needs to be from the **seller** to the **AtomicMarket account** and need to **offer the assets** of the announced sale and **ask for nothing in return**. The **memo** needs to be `sale`.
