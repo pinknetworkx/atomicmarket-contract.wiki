@@ -33,6 +33,13 @@ After depositing the required tokens, the sale can be purchased using the [purch
 
 The offer previously created by the seller is then accepted by the AtomicMarket contract, and the assets are consequently transferred to the buyer. The price is deducted from the buyer's balance and the seller / the marketplaces / the collection all have their share of the price added to their balance ([Fee structure](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Fee-Structure)).
 
+
+***
+
+## Cancelling Sales
+
+Sales can be cancelled using the [cancelsale](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#cancelsale) action.
+
 ***
 
 ## Delphi Sales
