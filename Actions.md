@@ -123,8 +123,8 @@ Adds a new [SYMBOLPAIR](https://github.com/pinknetworkx/atomicmarket-contract/wi
 
 | Type   | Name             | Description                                                 |
 |--------|------------------|-------------------------------------------------------------|
-| double | **maker_market_fee** | Fee that the market market of a sale / auction will receive |
-| double | **taker_market_fee** | Fee that the market market of a sale / auction will receive |
+| double | **maker_market_fee** | Fee that the maker market of a sale / auction will receive |
+| double | **taker_market_fee** | Fee that the taker market of a sale / auction will receive |
 
 ### Description:
 
