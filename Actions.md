@@ -474,7 +474,7 @@ Cancels a template buyoffer.
 
 ### Description:
 
-Creates a template buyoffer. See [Template Buyoffers](https://github.com/pinknetworkx/atomicmarket-contract/wikiTemplate-Buyoffers) for more details.
+Creates a template buyoffer. See [Template Buyoffers](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Template-Buyoffers) for more details.
 
 ### Required Authorization:
 
@@ -497,7 +497,7 @@ Creates a template buyoffer. See [Template Buyoffers](https://github.com/pinknet
 
 ### Description:
 
-Fulfills a buyoffer. The price and the asset's template_id must match the ones specified in the template buyoffer. See [Template Buyoffers](https://github.com/pinknetworkx/atomicmarket-contract/wikiTemplate-Buyoffers) for more details.
+Fulfills a buyoffer. The price and the asset's template_id must match the ones specified in the template buyoffer. See [Template Buyoffers](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Template-Buyoffers) for more details.
 
 ### Required Authorization:
 
