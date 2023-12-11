@@ -8,6 +8,6 @@ A balance table entry is only created for accounts that actively interact with t
 
 ## Paying the RAM for sales / auctions
 
-Anyone can pay for the RAM of an existing sale / auction using the [paysaleram](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#paysaleram) and [payauctram](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#payauctram) actions.
+Anyone can pay for the RAM of an existing sale / auction / buyoffer using the [paysaleram](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#paysaleram) / [payauctram](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#payauctram) / [paybuyoram](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#paybuyoram) actions.
 
-This is meant to give dapps the ability to pay for sales / auctions of their assets, in order to improve their users' experience.
+This is meant to give dapps the ability to pay for sales / auctions / buyoffers of their assets, in order to improve their users' experience.

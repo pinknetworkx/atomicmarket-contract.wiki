@@ -14,6 +14,10 @@ The following actions have parameters for the marketplace that facilitates the a
 * [purchasesale](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#purchasesale)
 * [announceauct](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#announceauct)
 * [auctionbid](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#auctionbid)
+* [createbuyo](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#createbuyo)
+* [acceptbuyo](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#acceptbuyo)
+* [createtbuyo](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#createtbuyo)
+* [fulfilltbuyo](https://github.com/pinknetworkx/atomicmarket-contract/wiki/Actions#fulfilltbuyo)
 
 When your marketplace facilitates any of these actions, fill the respective marketplace parameter with the marketplace name you just created.
 

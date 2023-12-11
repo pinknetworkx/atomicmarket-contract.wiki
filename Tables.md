@@ -41,6 +41,36 @@
 | name             | **collection_name**    | Name of the collection that all assets auctioned belong to                                                                        |
 | double           | **collection_fee**     | Collection fee as set by the collection, at the time when the auction was created                                                 |
 
+***
+# buyoffers
+**(Single Scope: atomicmarket)**
+
+| Type             | Name                  | Description                                                                                                                           |
+|------------------|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| uint64_t         | **buyoffer_id**       | ID of the buyoffer                                                                                                                    |
+| name             | **buyer**             | Buyer of the assets                                                                                                                   |
+| name             | **recipient**         | Recipient of the buyoffer and owner of the assets                                                                                     |
+| asset            | **price**             | Price for this buyoffer                                                                                                               |
+| vector<uint64_t> | **asset_ids**         | IDs of the assets being sold                                                                                                          |
+| string           | **memo**              | Message from the buyer to the recipient                                                                                               |
+| name             | **maker_marketplace** | Name of the marketplace facilitating the listing                                                                                      |
+| name             | **collection_name**   | Name of the collection that all assets sold belong to                                                                                 |
+| double           | **collection_fee**    | Collection fee as set by the collection, at the time when the listing was created                                                     |
+
+***
+# tbuyoffers
+**(Single Scope: atomicmarket)**
+
+| Type       | Name                  | Description                                                                       |
+|------------|-----------------------|-----------------------------------------------------------------------------------|
+| uint64_t   | **buyoffer_id**       | ID of the template buyoffer                                                       |
+| name       | **buyer**             | Buyer of the template buyoffer                                                    |
+| asset      | **price**             | Price for this buyoffer                                                           |
+| uint64_t   | **template_id**       | ID of the wanted template                                                         |
+| name       | **maker_marketplace** | Name of the marketplace facilitating the listing                                  |
+| name       | **collection_name**   | Name of the collection that all assets sold belong to                             |
+| double     | **collection_fee**    | Collection fee as set by the collection, at the time when the listing was created |
+
 
 ***
 # marketplaces
